@@ -3241,7 +3241,43 @@ var rx = /\\b(?:P\\.\\s*ovale\\s+(?:curtisi|wallikeri)|P\\.\\s*(?:falciparum|viv
                                           "Historical changes in the global distribution of malaria."),
                           reference_entry("Centers for Disease Control and Prevention. History of malaria.",
                                           "https://www.cdc.gov/malaria/history/",
-                                          "History of malaria control and elimination in the United States.")
+                                          "History of malaria control and elimination in the United States."),
+                          reference_entry(
+                            "World Health Organization. Hospitals per 100,000 population.",
+                            "https://gateway.euro.who.int/en/indicators/hfa_470-5010-hospitals-per-100-000/#id=19523",
+                            "European healthcare infrastructure and hospital availability."
+                          ),
+                          
+                          reference_entry(
+                            "World Health Organization. Estimated number of malaria cases.",
+                            "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/estimated-number-of-malaria-cases",
+                            "Estimated malaria cases across countries and years."
+                          ),
+                          
+                          reference_entry(
+                            "World Health Organization. Malaria: Number of reported deaths.",
+                            "https://who.int/data/gho/data/indicators/indicator-details/GHO/malaria—number-of-reported-deaths",
+                            "Reported malaria mortality across countries and years."
+                          ),
+                          
+                          reference_entry(
+                            "World Health Organization. Medical doctors (per 10,000 population).",
+                            "https://www.who.int/data/gho/data/indicators/indicator-details/GHO/medical-doctors-(per-10-000-population)",
+                            "Physician density and healthcare resource availability."
+                          ),
+                          
+                          reference_entry(
+                            "Our World in Data. Population, 1950 to 2023.",
+                            "https://ourworldindata.org/grapher/population-unwpp",
+                            "Population estimates used to standardize malaria burden across countries."
+                          ),
+                          
+                          reference_entry(
+                            "United Nations, Department of Economic and Social Affairs, Population Division. World Population Prospects.",
+                            "https://population.un.org/wpp/downloads?folder=Standard%20Projections&group=Most%20used",
+                            "Original population data underlying the Our World in Data population dataset."
+                          ),
+                          
           ),
           reference_group("ref-data", "7. Data sources and interactive visualizations",
                           reference_entry("Our World in Data. Malaria.",
