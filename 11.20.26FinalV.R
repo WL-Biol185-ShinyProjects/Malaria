@@ -190,7 +190,7 @@ mal_detail <- function(id, title, ..., open = FALSE) {
     id = id,
     class = "mal-detail",
     open = if (open) NA else NULL,
-    tags$summary(title),
+    tags$summary(tags$span(title)),
     div(class = "mal-detail-body", ...)
   )
 }
@@ -481,7 +481,12 @@ ui <- navbarPage(
   theme = website_theme,
   header = tags$style(HTML(shared_css)),
   
-  tags$script(HTML("\n  /* Italicize named drugs and molecular resistance markers in existing page text.\n     This is a presentation rule; it does not change the data or source wording. */\n  document.addEventListener('DOMContentLoaded', function () {\n    var rx = /\\b(?:dihydroartemisinin-piperaquine|artemether-lumefantrine|artemisinin-based combination therapies|dihydroartemisinin|artemisinin|artesunate|artemether|lumefantrine|piperaquine|chloroquine|primaquine|tafenoquine|mefloquine|atovaquone|proguanil|sulfadoxine|pyrimethamine|quinine|doxycycline|clindamycin|pyrethroids?|neonicotinoids?|chlorfenapyr|PfKelch13|pfkelch13|PfK13|pfk13|pfcrt|pfdhps|pfhrp2\\/3|pfhrp2|pfhrp3)\\b/gi;\n    var root = document.querySelector('.container-fluid') || document.body;\n    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);\n    var nodes = [];\n    while (walker.nextNode()) {\n      var node = walker.currentNode;\n      var parent = node.parentElement;\n      if (!parent || !node.nodeValue || !rx.test(node.nodeValue)) { rx.lastIndex = 0; continue; }\n      rx.lastIndex = 0;\n      if (parent.closest('em, i, a, script, style, code, pre, option, button, .shiny-input-container')) continue;\n      nodes.push(node);\n    }\n    nodes.forEach(function(node) {\n      var text = node.nodeValue, frag = document.createDocumentFragment(), last = 0, match;\n      rx.lastIndex = 0;\n      while ((match = rx.exec(text)) !== null) {\n        frag.appendChild(document.createTextNode(text.slice(last, match.index)));\n        var em = document.createElement('em');\n        em.textContent = match[0];\n        frag.appendChild(em);\n        last = rx.lastIndex;\n      }\n      frag.appendChild(document.createTextNode(text.slice(last)));\n      node.parentNode.replaceChild(frag, node);\n    });\n  });\n")),
+  tags$script(HTML("\n  /* Italicize named drugs and molecular resistance markers in existing page text.\n     
+                   This is a presentation rule; it does not change the data or source wording. */\n  document.addEventListener('DOMContentLoaded', 
+                   function () {\n   
+                   
+var rx = /\\b(?:P\\.\\s*ovale\\s+(?:curtisi|wallikeri)|P\\.\\s*(?:falciparum|vivax|malariae|ovale|knowlesi)|Plasmodium(?:\\s+(?:falciparum|vivax|malariae|ovale(?:\\s+(?:curtisi|wallikeri))?|knowlesi))?|Anopheles(?:\\s+gambiae)?|Artemisia annua|dihydroartemisinin-piperaquine|artemether-lumefantrine|artemisinin-based combination therapies|dihydroartemisinin|artemisinin|artesunate|artemether|lumefantrine|piperaquine|chloroquine|primaquine|tafenoquine|mefloquine|atovaquone|proguanil|sulfadoxine|pyrimethamine|quinine|doxycycline|clindamycin|pyrethroids?|neonicotinoids?|chlorfenapyr|PfKelch13|pfkelch13|PfK13|pfk13|pfcrt|pfdhps|pfhrp2\\/3|pfhrp2|pfhrp3)\\b/gi;\n    
+                   var root = document.body;\n    var walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, null);\n    var nodes = [];\n    while (walker.nextNode()) {\n      var node = walker.currentNode;\n      var parent = node.parentElement;\n      if (!parent || !node.nodeValue || !rx.test(node.nodeValue)) { rx.lastIndex = 0; continue; }\n      rx.lastIndex = 0;\n      if (parent.closest('em, i, a, script, style, code, pre, option, button, .shiny-input-container')) continue;\n      nodes.push(node);\n    }\n    nodes.forEach(function(node) {\n      var text = node.nodeValue, frag = document.createDocumentFragment(), last = 0, match;\n      rx.lastIndex = 0;\n      while ((match = rx.exec(text)) !== null) {\n        frag.appendChild(document.createTextNode(text.slice(last, match.index)));\n        var em = document.createElement('em');\n        em.textContent = match[0];\n        frag.appendChild(em);\n        last = rx.lastIndex;\n      }\n      frag.appendChild(document.createTextNode(text.slice(last)));\n      node.parentNode.replaceChild(frag, node);\n    });\n  });\n")),
   
   # ---------------- HOME ----------------
   
